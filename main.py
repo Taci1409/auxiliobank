@@ -1,15 +1,8 @@
+
 from database.conexao import conectar
-
-conexao = conectar()
-
-if conexao:
-    print("Conexão com o banco de dados realizada com sucesso!")
-
-conexao.close()
-
-
 from database.criacao_tabelas import criar_tabelas
-
+from autenticacao.login import fazer_login
+from autenticacao.cadastro import cadastrar_usuario
 
 def exibir_menu():
     print("\n" + "=" * 40)
@@ -22,6 +15,12 @@ def exibir_menu():
 
 
 def iniciar_sistema():
+    conexao = conectar()
+
+    if conexao:
+        print("Conexão com o banco de dados realizada com sucesso!")
+        conexao.close()
+
     criar_tabelas()
 
     while True:
@@ -30,10 +29,10 @@ def iniciar_sistema():
         opcao = input("Escolha uma opção: ")
 
         if opcao == "1":
-            print("\nFuncionalidade de login em desenvolvimento.")
+            fazer_login()
 
         elif opcao == "2":
-            print("\nFuncionalidade de cadastro em desenvolvimento.")
+            cadastrar_usuario()
 
         elif opcao == "3":
             print("\nObrigado por utilizar o AuxilioBank!")

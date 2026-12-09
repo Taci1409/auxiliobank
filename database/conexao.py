@@ -1,5 +1,10 @@
 import sqlite3
+from pathlib import Path
+
+CAMINHO_BANCO = Path(__file__).resolve().parent.parent / "auxiliobank.db"
+
 
 def conectar():
-    conexao = sqlite3.connect("auxiliobank.db")
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    conexao.execute("PRAGMA foreign_keys = ON")
     return conexao

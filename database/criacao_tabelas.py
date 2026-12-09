@@ -1,10 +1,5 @@
-import sqlite3
 from database.conexao import conectar
 
-def conectar():
-    conexao = sqlite3.connect("Banco.db")
-    conexao.execute("PRAGMA foreing_key =ON")
-    return conexao
 
 def criar_tabelas():
     conexao = conectar()
@@ -15,7 +10,7 @@ def criar_tabelas():
         CREATE TABLE IF NOT EXISTS usuarios (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             nome TEXT NOT NULL,
-            cpf INT UNIQUE NOT NULL
+            cpf TEXT UNIQUE NOT NULL,
             idade INTEGER NOT NULL,
             usuario TEXT UNIQUE NOT NULL,
             senha TEXT NOT NULL,
@@ -52,6 +47,16 @@ def criar_tabelas():
             usuario_id INTEGER NOT NULL,
             descricao TEXT NOT NULL,
             valor INTEGER NOT NULL CHECK (valor > 0),
+
+            FOREIGN KEY (usuario_id)
+                REFERENCES usuarios(id)
+        );
+
+        CREATE TABLE IF NOT EXISTS alertas (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            usuario_id INTEGER NOT NULL,
+            mensagem TEXT NOT NULL,
+            data_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
 
             FOREIGN KEY (usuario_id)
                 REFERENCES usuarios(id)
