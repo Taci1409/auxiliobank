@@ -1,3 +1,7 @@
+from database.conexao import conectar
+
+
+
 saldo = 1500.00
 
 def formatar(valor):

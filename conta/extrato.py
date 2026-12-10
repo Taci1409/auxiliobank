@@ -1,3 +1,5 @@
+from database.conexao import conectar
+
 from datetime import datetime
 
 extrato = []
