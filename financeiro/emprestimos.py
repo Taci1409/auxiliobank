@@ -1,12 +1,20 @@
-juros = float(0.055)
+from decimal import Decimal, ROUND_HALF_UP
+
+juros = Decimal(0.055)
+
+def arredondar(valor):
+    return valor.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
 
 def emprestimo():
-    capital = float(input('Coloque aqui o valor o empréstimo: '))
+    capital = Decimal(input('Coloque aqui o valor do empréstimo: '))
     meses = int(input('Defina o número de meses do empréstimo: '))
-    prestacao = float(capital*(juros/(1-(1+juros)**-meses)))
-    montante = (prestacao+(prestacao*0.000001))*meses
-    print(f'{prestacao:.2f} em {meses} meses')
-    print(f'{montante:.2f}')
+
+    prestacao = capital * (juros / (1 - (1 + juros) ** -meses))
+    prestacao = arredondar(prestacao)
+    montante = arredondar(prestacao * meses)
+
+    print(f'{prestacao} em {meses} meses')
+    print(f'{montante}')
     return montante
 
 emprestimo()
