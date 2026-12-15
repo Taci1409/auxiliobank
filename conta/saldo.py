@@ -1,45 +1,44 @@
-from database.conexao import conectar
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+
+from conta.meu_banco import (formatar, ler_valor, consultar_saldo, depositar, sacar,  # noqa: E402
+                         obter_nome, executar_como_usuario)
 
 
+def menu_saldo(id_usuario):
+    nome = obter_nome(id_usuario)
 
-saldo = 1500.00
+    while True:
+        print(f"\n=== Meu Banco | {nome} ===")
+        print("1 - Consultar saldo")
+        print("2 - Depositar")
+        print("3 - Sacar")
+        print("0 - Voltar")
 
-def formatar(valor):
-    return f"R$ {valor:.2f}".replace(".", ",")
+        opcao = input("Escolha uma opção: ")
 
-while True:
-    print("=== Meu Banco ===")
-    print("1 - Consultar saldo")
-    print("2 - Depositar")
-    print("3 - Sacar")
-    print("4 - Sair")
+        if opcao == "1":
+            print(f"Seu saldo atual é: {formatar(consultar_saldo(id_usuario))}")
 
-    opcao = input("Escolha uma opção: ")
+        elif opcao == "2":
+            valor = ler_valor("Digite o valor a ser depositado: ")
+            if valor is not None:
+                print(depositar(id_usuario, valor)[1])
 
-    if opcao == "1":
-        print(f"Seu saldo atual é: {formatar(saldo)}")
+        elif opcao == "3":
+            valor = ler_valor("Digite o valor a ser sacado: ")
+            if valor is not None:
+                print(sacar(id_usuario, valor)[1])
 
-    elif opcao == "2":
-        valor = float(input("Digite o valor a ser depositado: "))
-        if valor <= 0:
-            print("Valor inválido. O depósito deve ser maior que zero.")
+        elif opcao == "0":
+            print("Obrigado por usar o Meu Banco. Até logo!")
+            break
+
         else:
-            saldo = saldo + valor
-            print(f"Depósito de {formatar(valor)} realizado com sucesso.")
+            print("Opção inválida. Por favor, escolha uma opção válida.")
 
-    elif opcao == "3":
-        valor = float(input("Digite o valor a ser sacado: "))
-        if valor <= 0:
-            print("Valor inválido. O saque deve ser maior que zero.")
-        elif valor > saldo:
-            print("Saldo insuficiente para realizar o saque.")
-        else:
-            saldo = saldo - valor
-            print(f"Saque de {formatar(valor)} realizado com sucesso.")
 
-    elif opcao == "4":
-        print("Obrigado por usar o Meu Banco. Até logo!")
-        break
-
-    else:
-        print("Opção inválida. Por favor, escolha uma opção válida.")
+if __name__ == "__main__":
+    executar_como_usuario(menu_saldo)
