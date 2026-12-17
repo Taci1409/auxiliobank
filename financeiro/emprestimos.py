@@ -1,7 +1,7 @@
 from decimal import Decimal, ROUND_HALF_UP
+from autenticacao.cadastro import beneficio
 
 juros = Decimal(0.0181)
-beneficio = 9100
 prestacaomax= 0.40*beneficio
 mesesmax = 84
 
@@ -22,4 +22,3 @@ def emprestimo():
         print(f'{prestacao} em {meses} meses')
         print(f'{montante}')
     return montante
-
