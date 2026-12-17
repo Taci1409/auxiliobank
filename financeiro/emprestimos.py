@@ -23,4 +23,3 @@ def emprestimo():
         print(f'{montante}')
     return montante
 
-emprestimo()

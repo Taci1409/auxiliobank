@@ -6,7 +6,7 @@ from conta.saldo import menu_saldo
 from conta.movimentacoes import menu_movimentacoes
 from conta.extrato import menu_extrato
 from conta.meu_banco import obter_nome, obter_beneficio
-from financeiro.emprestimos import menu_emprestimo
+from financeiro.emprestimos import emprestimo
 from previdencia.calendario import calendario
 from previdencia.noticias import noticia
 from seguranca.alerta import exibir_alertas

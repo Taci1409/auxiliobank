@@ -1,5 +1,4 @@
 from database.conexao import conectar
-from usuario.perfil import exibir_perfil
 
 
 def fazer_login():
@@ -13,16 +12,17 @@ def fazer_login():
     cursor = conexao.cursor()
 
     cursor.execute("""
-        SELECT id_usuario FROM usuarios
-        WHERE (cpf = ? OR cpf = ? OR email = ?) AND senha = ?
+    SELECT id_usuario, nome, cpf, data_nascimento, email, telefone
+    FROM usuarios
+    WHERE (cpf = ? OR cpf = ? OR email = ?) AND senha = ?
     """, (usuario, cpf_limpo, usuario, senha))
 
     dados = cursor.fetchone()
     conexao.close()
+    
 
     if dados:
         print("\nLogin realizado com sucesso!")
-        exibir_perfil(dados)
         return dados[0]
 
     print("\nCPF, e-mail ou senha incorretos!")

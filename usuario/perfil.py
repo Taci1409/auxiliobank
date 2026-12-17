@@ -17,7 +17,7 @@ def exibir_perfil(dados):
 
     print("\n---- NOTÍCIAS ----")
     noticia()
-
+    
     print("\n---- CALENDÁRIO DE PAGAMENTO ----")
     data_pagamento = calendario(dados[2])
 
