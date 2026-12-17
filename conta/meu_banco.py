@@ -199,3 +199,14 @@ def totais(id_usuario):
         else:
             saidas += m["valor"]
     return round(entradas, 2), round(saidas, 2)
+
+
+def obter_beneficio(id_usuario):
+    conexao = conectar()
+    try:
+        cursor = conexao.cursor()
+        cursor.execute("SELECT beneficio FROM usuarios WHERE id_usuario = ?", (id_usuario,))
+        linha = cursor.fetchone()
+        return float(linha[0]) if linha and linha[0] is not None else 0.0
+    finally:
+        conexao.close()

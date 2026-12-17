@@ -1,4 +1,3 @@
-
 from database.conexao import conectar
 import sqlite3
 
@@ -11,9 +10,10 @@ def cadastrar_usuario():
     data_nascimento = input("Data de nascimento: ").strip()
     email = input("E-mail: ").strip()
     telefone = input("Telefone: ").strip()
+    beneficio = input("Benefício (R$): ").strip().replace(".", "").replace(",", ".")
     senha = input("Senha: ")
 
-    if not all([nome, cpf, data_nascimento, email, telefone, senha]):
+    if not all([nome, cpf, data_nascimento, email, telefone, beneficio, senha]):
         print("Preencha todos os campos!")
         return
 
@@ -23,15 +23,25 @@ def cadastrar_usuario():
         print("CPF inválido!")
         return
 
+    try:
+        beneficio = float(beneficio)
+    except ValueError:
+        print("Benefício inválido!")
+        return
+
+    if beneficio < 0:
+        print("O benefício não pode ser negativo!")
+        return
+
     conexao = conectar()
     cursor = conexao.cursor()
 
     try:
         cursor.execute("""
             INSERT INTO usuarios
-            (nome, cpf, data_nascimento, email, telefone, senha)
-            VALUES (?, ?, ?, ?, ?, ?)
-        """, (nome, cpf, data_nascimento, email, telefone, senha))
+            (nome, cpf, data_nascimento, email, telefone, beneficio, senha)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        """, (nome, cpf, data_nascimento, email, telefone, beneficio, senha))
 
         conexao.commit()
         print("\nCadastro realizado com sucesso!")
